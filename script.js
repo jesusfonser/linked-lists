@@ -80,21 +80,60 @@ export class LinkedList{
             while(pointo.nextNode.nextNode != null){
             pointo = pointo.nextNode;
         }
+            pointo.nextNode = null;
         }
-
-
     }
 
     contains(value){
+        if(this.head == null) return "Error";
+        let comprobacion = false;
 
+        let pointo = this.head;
+        while(pointo != null && comprobacion === false){
+            if(pointo.value === value) comprobacion = true;
+            pointo = pointo.nextNode;
+        }
+        
+        return comprobacion;
     }
 
     find(value){
+        if(this.head == null) return "Error";
 
+        let index = 0;
+        let pointo = this.head;
+        let found = false;
+
+        while(pointo != null && found === false){
+            if (pointo.value === value){
+                found = true;
+            }
+            else{
+                index++;
+                pointo = pointo.nextNode;
+            }
+        }
+
+        if(found) return `Encontrado ${value} en el índice ${index}`;
+        return "No se ha encontrado el valor especificado.";
     }
 
     toString(){
+        let dastring = '';
+        if (this.head == null) return dastring;
 
+        let pointo = this.head;
+        let firststring = `( ${pointo.value} )`;
+        dastring += firststring;
+        pointo = pointo.nextNode;
+
+        while(pointo != null){
+            let onestring = `-> ( ${pointo.value} )`;
+            dastring += onestring; 
+            pointo = pointo.nextNode;
+        }
+
+        return dastring;
     }
 }
 
