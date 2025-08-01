@@ -45,7 +45,7 @@ export class LinkedList{
         return counter;
     }
 
-    head(){
+    headest(){
         return this.head;
     }
 
@@ -128,7 +128,7 @@ export class LinkedList{
         pointo = pointo.nextNode;
 
         while(pointo != null){
-            let onestring = `-> ( ${pointo.value} )`;
+            let onestring = ` -> ( ${pointo.value} )`;
             dastring += onestring; 
             pointo = pointo.nextNode;
         }
